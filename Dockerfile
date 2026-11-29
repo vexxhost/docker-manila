@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: © 2025 VEXXHOST, Inc.
 # SPDX-License-Identifier: GPL-3.0-or-later
 
-FROM ghcr.io/vexxhost/openstack-venv-builder:2025.2@sha256:7c7fe2b67c9311dac8114399bef6a97b748ad4809ddccf3f249a9c635e0b381a AS build
+FROM ghcr.io/vexxhost/openstack-venv-builder:2025.2@sha256:281120142a9aa6f56b8d40b082fbcaeabfb8b59613b0b2bc70622ae652a4514c AS build
 RUN --mount=type=bind,from=manila,source=/,target=/src/manila,readwrite <<EOF bash -xe
 uv pip install \
     --constraint /upper-constraints.txt \
