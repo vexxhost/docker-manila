@@ -2,14 +2,14 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Atmosphere-Rebuild-Time: 2024-06-25T22:49:25Z
 
-FROM ghcr.io/vexxhost/openstack-venv-builder:zed@sha256:1e92d595e9a334447ed4145c1225f237c12a406d8fae0d8733efb9c86d54e8c1 AS build
+FROM ghcr.io/vexxhost/openstack-venv-builder:zed@sha256:ab8b2805146219749526f47ddd09b78640d31a17517714213a634a768d5e61bf AS build
 RUN --mount=type=bind,from=manila,source=/,target=/src/manila,readwrite <<EOF bash -xe
 uv pip install \
     --constraint /upper-constraints.txt \
         /src/manila
 EOF
 
-FROM ghcr.io/vexxhost/python-base:zed@sha256:0f919af53eb346cde29cce8687cfd10d2651635433f2d2c53e0fc9093278e87a
+FROM ghcr.io/vexxhost/python-base:zed@sha256:fed87553ec1a01df6f283d7478a370de518186330ee45d1c6fbae23344b0ea10
 RUN \
     groupadd -g 42424 manila && \
     useradd -u 42424 -g 42424 -M -d /var/lib/manila -s /usr/sbin/nologin -c "Manila User" manila && \
